@@ -1,0 +1,8 @@
+0 * * * * /srv/billing
+0 * * * * /srv/reports
+0 * * * * /srv/cleanup
+0 * * * * /srv/rollup
+0 * * * * /srv/archive
+0 * * * * /srv/sync
+0 * * * * /srv/export
+0 * * * * /srv/cache

@@ -1,0 +1,20 @@
+{
+  "name": "cronsplice",
+  "version": "1.7.1",
+  "private": true,
+  "description": "Replay GitHub Actions jobs to see whether a cron change would reduce queue time. Offline app, CLI and PR checks.",
+  "license": "MIT",
+  "bin": {"cronsplice": "bin/cronsplice.js"},
+  "main": "src/engine.js",
+  "engines": {"node": ">=20"},
+  "scripts": {
+    "optimize": "node bin/cronsplice.js optimize",
+    "cases": "node scripts/cases.js",
+    "evidence": "node scripts/evidence.js",
+    "bench": "node scripts/benchmark.js",
+    "test": "node --test",
+    "demo": "node bin/cronsplice.js plan examples/nightly.cron --date 2026-06-01 --stress",
+    "build": "node scripts/build.js",
+    "verify": "node scripts/build.js --check && node --test"
+  }
+}

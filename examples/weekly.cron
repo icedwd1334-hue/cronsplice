@@ -1,0 +1,8 @@
+# @job name=daily-rollup duration=12 weight=2
+5 9 * * * /srv/rollup
+# @job name=weekday-post duration=5 flex=10 weight=2
+5 9 * * MON-FRI /srv/post
+# @job name=weekly-mail duration=4 flex=25
+10 9 * * MON /srv/mail
+# @job name=monthly-report duration=30
+0 9 1 * * /srv/monthly

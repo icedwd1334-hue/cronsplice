@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; worker-src blob:; img-src data:; font-src data:">
+<title>CronSplice — Replay GitHub Actions schedules</title>
+<meta name="description" content="Test cron edits against GitHub Actions job history. Compare queue time, review a patch and catch new collisions in CI.">
+<meta name="theme-color" content="#f6f5ef">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23f6f5ef'/%3E%3Cpath fill='%2320352d' d='M10 7h6L9 33H3zm10 0h6l-7 26h-6z'/%3E%3Cpath fill='%23b74722' d='M30 7h6l-7 26h-6z'/%3E%3C/svg%3E">
+<style id="type">/*TYPE*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+<div id="hint" role="tooltip" hidden></div>
+<header><nav aria-label="Workspace">
+<div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#202520" d="M8 4h7L7 36H0zm11 0h7l-8 32h-7z"/><path fill="#b74722" d="M30 4h7l-8 32h-7z"/></svg>CronSplice</div>
+<div class="sections"><button id="toOptimize" aria-pressed="true">Optimize</button><button id="toAudit" aria-pressed="false">Schedules</button><button id="toTraces" aria-pressed="false">History</button><button id="toKube" aria-pressed="false">Kubernetes</button><button id="toPool" aria-pressed="false">Crontab</button></div>
+<span class="local"><i></i> Local only</span>
+<button id="myJobs">Use my data</button><button id="queueExport" class="primary" disabled>Export review ↓</button>
+<button id="import" hidden>Import YAML</button><input type="file" multiple accept=".yaml,.yml" id="workflowFiles" hidden>
+<button class="primary" id="review" hidden disabled>Export review ↓</button>
+<button id="traceImport" hidden>Import JSON</button><input type="file" accept=".json" id="traceFile" hidden>
+<button class="primary" id="traceExport" hidden>Export HTML ↓</button>
+<div id="poolTools" hidden>
+<button id="edit"><svg viewBox="0 0 20 20"><path d="m7 5-5 5 5 5m6-10 5 5-5 5"/></svg>Edit crontab</button>
+<button id="export" class="primary" disabled><svg viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4"/></svg>Export plan</button>
+</div></nav></header>
+<main id="optimize">
+<section class="mast">
+<div><div class="kicker">GitHub Actions &nbsp; / &nbsp; Scheduled workflows</div><h1>Find a shorter queue.</h1></div>
+<div class="repo"><label>Replay<select id="optData"><option value="1">OpenTelemetry · Shared</option><option value="0">Collector load tests</option><option value="3">GitHub CLI</option><option value="2">Spec link updates</option></select></label></div>
+</section>
+<div id="queueControls">
+<div class="qslots">Runner slots <div class="compare" id="optSlots" role="group" aria-label="Runner slots"><button aria-pressed="true">1</button><button aria-pressed="false">2</button><button aria-pressed="false">4</button><button aria-pressed="false">8</button></div></div>
+<label>Flex<select id="optFlex"><option>0</option><option>1</option><option>2</option><option selected>5</option><option>10</option><option>15</option><option>30</option></select> min</label>
+<label>Max edits<select id="optEdits"><option>1</option><option>2</option><option selected>3</option><option>5</option><option>8</option></select></label>
+<label id="optPoolLabel">Pool<select id="optPool"></select></label>
+<button class="qlink" id="optReset">Reset</button>
+</div>
+<p role="status" id="queueStatus"></p>
+<div id="queueBody" hidden>
+<section id="qHero">
+<div class="qLead"><div class="qEyebrow" id="qLabel"></div><div id="qRate" aria-live="polite"></div><div id="qGain"></div></div>
+<div class="qPlot"><div class="qEyebrow"><div id="qMetric" role="group" aria-label="Simulated queue metric"><button aria-pressed="true">Total wait</button><button aria-pressed="false">Longest wait</button></div><span>Seconds</span></div><div id="qBars"></div></div>
+<div id="qCaption"></div>
+</section>
+<div class="qStats" id="qStats"></div>
+<div class="qPair">
+<section><div class="qTitle"><h2>Workflow shifts</h2><button class="qlink" id="pinClear">Clear pins</button></div>
+<p id="qAdvice"></p><div id="qRules"></div><p class="qNote">Pin a workflow to keep its timing. Check cron syntax and deadlines before applying any shift.</p></section>
+<section><div class="qTitle"><h2>Job impact</h2><div class="compare" id="qFilter"><button aria-pressed="true">Changed</button><button aria-pressed="false">Slower</button><button aria-pressed="false">All</button></div></div>
+<p id="qJobsInfo"></p><div id="qList"></div><div class="qEnd"><button class="qlink" id="qMore">Show more ↓</button><button class="qlink" id="qHistory">Inspect history →</button></div></section>
+</div>
+<details id="qMethod"><summary>How the replay works</summary><p id="qTrace"></p><p>The optimizer tries whole-minute workflow offsets on the first two thirds of runs. Each round keeps the single change that saves the most total waiting time in training. Later runs are replayed from an empty queue with fixed durations and FIFO ordering. Equal runner labels share capacity. The extra-slot comparison uses the original timing.</p><p>Recorded timestamps include service delays. Slots are a scenario you choose. Offline replays omit other demand and cannot predict billed minutes. Use the CLI with --workflows to check offsets against your YAML.</p></details>
+</div>
+<footer>Offline · No workflow executed<span>v1.7.1</span></footer>
+</main>
+<dialog id="useData">
+<h2>Replay your own jobs</h2>
+<p>From the CronSplice source directory, use Node.js 20+ and replace OWNER/REPO with your repository. Only collection contacts GitHub. For private repositories set GH_TOKEN with Actions read access in your shell.</p>
+<pre id="collectLine">node bin/cronsplice.js collect OWNER/REPO --runs 40 &gt; jobs.json</pre>
+<p>Choose the resulting JSON file. It stays in this tab. You need at least three scheduled runs on one runner label set. Have only workflow YAML? Start with a calendar audit.</p>
+<div class="actions"><button data-close>Cancel</button><button id="goYaml">Audit YAML</button><button id="optFile" class="primary">Choose jobs.json</button></div>
+</dialog>
+<input hidden id="optUpload" type="file" accept=".json">
+<main id="audit" hidden>
+<section class="mast">
+<div><div class="kicker" id="auditKicker">GitHub Actions / GitHub CLI example</div><h1 id="auditHeading">Will changing cron cut the wait?</h1></div>
+<div class="repo"><label>Source<select id="repository" aria-label="Repository"></select></label>
+<a id="commit" target="_blank" rel="noreferrer"></a></div>
+</section>
+<form id="filters">
+<label>First day<input id="firstDay" type="date" value="2026-06-01" required></label>
+<label>Days<input type="number" min="1" max="31" value="30" id="period" required></label>
+<label>Starts / min<input type="number" min="1" max="100" id="cap" value="1" required></label>
+<label>Flex (± min)<input type="number" min="0" max="59" id="slack" value="5" required></label>
+<label id="zoneField" hidden>Controller zone<input id="controller" value="UTC" disabled></label>
+<label id="runtimeField" hidden>Runtime (min)<input id="runtime" type="number" min="1" max="1440" value="5" disabled></label>
+<button class="dark">Run audit</button><span id="context"></span>
+</form>
+<div role="status" id="auditState"></div>
+<section id="auditReport" hidden>
+<section class="summaryRow" aria-label="Audit results">
+<div id="totals"></div>
+<div id="sampleActions" hidden>
+  <div id="demoSwitch" role="group" aria-label="Simulated runner capacity">
+    <button type="button" data-count="1" aria-pressed="true">1 slot</button>
+    <button type="button" data-count="2" aria-pressed="false">2 slots</button>
+  </div>
+  <button id="openRecorded">Replay 35 jobs</button>
+</div>
+</section>
+<div id="policies" hidden></div>
+<div class="spread">
+<section class="calendar">
+<div class="sectionTitle"><h2>Start calendar</h2><div class="compare"><button id="original" aria-pressed="true">Current</button><button id="proposed" aria-pressed="false">Proposed</button></div></div>
+<div id="week" hidden><button id="weekBack" aria-label="Previous seven days">‹</button><span id="weekLabel" aria-live="polite"></span><button id="weekNext" aria-label="Next seven days">›</button></div>
+<div class="hScroll"><div id="heatmap" role="group" aria-label="UTC hours. Arrow keys to explore, Enter for details."></div></div>
+<div class="mapLegend"><span><i></i> Scheduled</span><span id="legendKey"><i></i> Above limit</span><span id="cellLabel"></span></div>
+<div id="hourDetail" hidden></div>
+</section>
+<section class="groups"><div class="sectionTitle"><h2 id="conflictTitle">Conflicting rules</h2><span id="pairCount"></span><button id="resetGroup" hidden>Clear</button></div><div id="conflicts"></div></section>
+</div>
+<section class="recommend">
+<div class="sectionTitle"><h2>Schedule review</h2><span id="proof"></span><label class="check"><input type="checkbox" id="allRules">All rules</label><button id="htmlAudit">Save HTML</button><button id="diff" hidden>Review patch</button></div>
+<div id="pinInfo"></div><div class="scroll"><table><thead><tr><th>Workflow / line</th><th>Current</th><th>Proposed</th><th>Starts</th><th>Review</th><th>Pin</th></tr></thead><tbody id="edits"></tbody></table></div>
+</section>
+<p id="scope">Each matching rule counts once per minute. Open Run history to inspect observed waits.</p>
+</section>
+<footer>Offline · No job executed<span>v1.7.1</span></footer>
+</main>
+<main id="traces" hidden>
+<section class="mast"><div><div class="kicker">GitHub Actions / Job telemetry</div><h1>Runner history</h1></div>
+<div class="repo"><label>Source<select id="traceSource"><option value="0">Collector load tests</option><option value="1">Shared workflows</option><option value="2">Spec link updates</option><option value="3">GitHub CLI · 32 runs</option></select></label></div></section>
+<form id="replay">
+<label>Runner slots<input id="slots" type="number" min="1" max="64" value="1" required></label>
+<div id="presets" role="group" aria-label="Replay with a slot count"><button type="button" data-slots="1">1</button><button type="button" data-slots="2">2</button><button type="button" data-slots="4">4</button><button type="button" data-slots="8">8</button></div>
+<label>Flex (± min)<input id="shiftMax" type="number" min="0" max="30" value="5" required></label>
+<button class="dark">Replay</button>
+<button type="button" id="compareTrace">Compare later period</button><input id="laterFile" type="file" accept=".json" hidden>
+<label class="check" id="linkPlan" hidden><input type="checkbox" id="withPlan">Replay local YAML plan</label>
+<span>Import a JSON snapshot from <code>cronsplice collect</code></span>
+</form>
+<p id="traceStatus" role="status"></p>
+<div class="sheet" id="traceOutput"></div>
+<footer>Offline · No GitHub credentials required<span>v1.7.1</span></footer>
+</main>
+<main id="pool" hidden>
+<section class="intro"><div><div class="kicker" id="dataset">Shared runners · Example</div>
+<h1>Capacity planner</h1></div>
+<form id="config">
+<label>Start · UTC<input type="date" id="date" required></label>
+<label>Horizon<select id="days"><option value="1">1 day</option><option value="7" selected>7 days</option><option value="14">14 days</option><option value="31">31 days</option></select></label>
+<label>Capacity<input id="limit" type="number" min="1" max="1000000" value="3" required></label>
+<label title="Extra runtime applied to every run">Pad (min)<input id="pad" type="number" min="0" max="60" value="0" required></label>
+<button class="dark">Replan</button>
+</form></section>
+<p role="status" id="notice" hidden></p>
+<div id="results" hidden>
+<div id="assumptions" hidden><span id="coverage"></span><button class="dark" data-tune>Set job rules</button></div>
+<section class="panel">
+<div class="toolbar"><h2>Pool load</h2><div class="seg" id="zoom"><button data-range="60" aria-pressed="true">1h</button><button data-range="360">6h</button><button data-range="1440">24h</button></div>
+<div class="navigate"><button aria-label="Previous window" id="prev">‹</button><button id="stamp" title="Jump to first peak"></button><button aria-label="Next window" id="next">›</button></div></div>
+<div class="graphs">
+<div><div class="label"><i></i>Current <strong id="peak0"></strong></div><div id="before" class="plot"></div></div>
+<div><div class="label"><i></i>Proposed <strong id="peak1"></strong></div><div id="after" class="plot"></div></div>
+</div>
+<div id="readout"></div>
+<div class="metrics" id="metrics"></div>
+</section>
+<section class="resilience" id="resilience" hidden>
+<div><strong id="margin"></strong><div id="risk"></div></div>
+<button id="harden"></button>
+</section>
+<section class="card inspector">
+<div class="toolbar"><h2>Collision inspector</h2><span id="when"></span>
+<div class="browse"><button id="prior" aria-label="Previous overload">‹</button><span id="episode"></span><button id="later" aria-label="Next overload">›</button></div>
+<button data-tune class="primary">Set job rules</button></div>
+<div id="incident"></div>
+<div id="lanes"></div>
+<div class="bottom legend"><span><i></i>Current</span><span><i></i>Proposed</span><span>Click a chart bar to inspect its busiest minute.</span></div>
+</section>
+<section class="card">
+<div class="toolbar"><h2>Schedule changes</h2><span id="status"></span><label class="check"><input type="checkbox" id="all"> Show all jobs</label></div>
+<div id="explain"></div>
+<div class="scroll"><table><thead><tr><th>Job</th><th>Runtime</th><th>Weight</th><th>Flex</th><th>Current</th><th>Proposed</th><th>Shift</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="bottom" id="detail"></div>
+</section>
+</div>
+<footer>UTC only · One shared pool · No commands executed <button id="fixture">Strip commands</button><button id="how">Model &amp; limits</button></footer>
+</main>
+<dialog id="editor">
+<form id="sourceForm">
+<h2>Crontab input</h2>
+<p>Paste a UTC user crontab or drop a file here. Plain rows start locked. After analysis, choose <b>Set job rules</b> to tune runtimes and allow moves. Optional inline syntax</p>
+<code># @job name=backup duration=8 weight=2 flex=15</code>
+<div class="tools"><select id="samples" aria-label="Example"><option value="">Load example…</option><option value="nightly">Shared runners</option><option value="plain">Plain crontab · 8 jobs</option><option value="weekly">Calendar overlap</option><option value="locked">Locked conflict</option></select><label class="button">Open file<input id="file" type="file" hidden></label></div>
+<textarea id="source" required spellcheck="false" wrap="off" aria-label="Crontab input"></textarea>
+<div class="tools"><label>Default runtime (min)<input id="duration" type="number" min="1" max="1440" required></label><label>Default flex (± min)<input id="flex" type="number" min="0" max="59" required></label><label>Node budget<input id="budget" type="number" min="1" max="1000000" required></label></div>
+<p id="error" role="alert"></p>
+<div class="actions"><button type="button" data-close>Cancel</button><button class="primary">Analyze schedule</button></div>
+</form></dialog>
+<dialog id="rules">
+<form id="ruleForm">
+<h2>Set job rules</h2>
+<p>Estimate runtime in minutes and slots per run. Flex allows a shift in either direction within the hour. Zero keeps a job locked. Changes update <code># @job</code> comments in the working copy only.</p>
+<details id="history">
+<summary>Use measured runtimes · Import CSV</summary>
+<p>Use one sample per run. Match a unique job name exactly. The 95th percentile is rounded up to minutes. Few samples can be misleading.</p>
+<textarea id="csv" aria-label="Runtime samples" placeholder="job,seconds&#10;billing,71&#10;billing,83" spellcheck="false"></textarea>
+<div class="tools"><label class="button">Open CSV<input id="csvFile" type="file" hidden></label>
+<button id="measure" type="button" class="dark">Preview p95</button></div>
+<div id="sampleInfo" role="status"></div>
+</details>
+<div class="tools"><label>Flex (± min)<input id="bulk" type="number" min="0" max="59" value="15" required></label>
+<button type="button" id="bulkApply">Apply to selected</button>
+<button type="button" id="unmarked">Select unannotated</button></div>
+<div class="scroll ruleList"><table><thead><tr><th><input type="checkbox" id="selectAll" aria-label="Select all"></th><th>Job</th><th>Runtime</th><th>Slots</th><th>Flex</th></tr></thead><tbody id="ruleRows"></tbody></table></div>
+<p role="alert" id="ruleError"></p>
+<div class="actions"><button type="button" data-close>Cancel</button><button type="button" id="saveInput">Save input</button><button class="primary">Apply &amp; replan</button></div>
+</form></dialog>
+<dialog id="save">
+<h2 id="saveTitle">Review proposed crontab</h2><p id="saveInfo"></p>
+<div id="reviewCard" hidden></div>
+<textarea id="out" readonly spellcheck="false" wrap="off" aria-label="Proposed crontab"></textarea>
+<div class="actions"><button data-close>Close</button><button id="rawReview" hidden>Markdown</button><button id="copy">Copy</button><button class="primary" id="download">Download .cron</button></div>
+</dialog>
+<dialog id="help">
+<h2>How to read this plan</h2>
+<p>Pad adds the same number of minutes to each run, including locked jobs. Use it to check slower runs. It changes the simulation only. The Runtime column always shows the original estimate.</p>
+<p>Each run reserves its weight in slots for its entire duration. A job can overlap itself. The charts show the highest load per time bin. The summary covers the whole horizon, including work carried in from the previous day.</p>
+<p>A move shifts every start of one job by the same whole minutes within ±flex, staying inside the original hour. The solver minimizes edited rows, then the sum of absolute shifts per row. A feasible result fits but may have cheaper alternatives. Unknown means the search ran out of nodes without a plan.</p>
+<p>Use five fields followed by a command. Lists, ascending ranges, wildcard and range steps, JAN–DEC and SUN–SAT are supported. Restricted day and weekday match with OR unless either starts with *. No seconds, macros, time zones, dependencies, retries or runtime jitter.</p>
+<p>These are modeled loads. Check rare calendar dates, job ordering and deadlines separately. Review every edit before deployment. This page keeps data in memory until reload.</p>
+<div class="actions"><button data-close>Close</button></div>
+</dialog>
+<script>/*ENGINE*/</script>
+<script>/*SAMPLES*/</script>
+<script>/*APP*/</script>
+</body></html>

@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.mp4 binary
+*.woff2 binary
+index.html linguist-generated=true
+vendor/yaml.js linguist-vendored=true

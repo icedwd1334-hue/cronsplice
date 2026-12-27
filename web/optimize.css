@@ -1,0 +1,95 @@
+#optimize .mast{margin:24px 0 17px;align-items:center}
+#optimize .mast h1{font-size:clamp(38px,4.4vw,56px)}
+#optimize .repo select{width:220px}
+#queueControls,.qslots,#queueControls label,.qTitle,.qEnd,#qCaption{display:flex;align-items:center;gap:10px}
+#queueControls{border-top:1px solid var(--line);padding:13px 0;gap:24px;flex-wrap:wrap;row-gap:8px}
+#queueControls label,.qslots{font-size:13px;color:#46554a;font-weight:500;white-space:nowrap}
+#queueControls select{margin:0;min-width:58px;height:32px;font-weight:600;padding:0 8px}
+#optSlots button{width:36px;justify-content:center;font-size:13px}
+#queueControls #optPool{max-width:208px}
+#optReset,#qHistory{margin-left:auto}
+#optimize .qlink{background:none;box-shadow:none;border:none;padding:0 2px;height:28px;color:var(--pine);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#94a79a}
+#optimize .qlink:disabled{visibility:hidden}
+#queueStatus{margin:0;font-size:13px;color:var(--rust)}
+#queueStatus:not(:empty){padding:8px 0 12px}
+#qHero{border-radius:12px;display:grid;grid-template-columns:34% 1fr;padding:25px 32px 14px;background:#1b322b;color:#fffdf4;box-shadow:0 2px 4px #17322c17,0 16px 25px -18px #152b25ad}
+.qEyebrow{color:#dde7df;font-size:14px;font-weight:550;display:flex;justify-content:space-between;align-items:center}
+.qEyebrow span{font:12px var(--ui);color:#becfc5}
+#qRate{font:normal clamp(64px,7.3vw,98px)/1.06 var(--ui);letter-spacing:-.055em;color:#b4e6c8;margin:1px 0 5px;font-variant-numeric:lining-nums}
+.regress #qRate{color:#ffb18d}
+#qGain{font-size:15px}
+.qPlot{border-left:1px solid #486057;padding-left:7%;display:flex;flex-direction:column;justify-content:space-between}
+#qBars{display:grid;gap:17px;margin:20px 0 4px}
+#qBars>div{display:grid;grid-template-columns:86px 1fr 66px;align-items:center;font-size:14px;gap:12px}
+#qBars b{font:normal 23px/1 var(--ui);text-align:right;letter-spacing:-.02em}
+.qTrack{height:14px;background:#314a41;border-radius:3px}
+.qTrack i{display:block;height:100%;border-radius:3px;background:#eddac5}
+#qBars>div:nth-child(2) i{background:#a3dcb8}
+#qBars>div:nth-child(3) i{background:#94b5bf}
+#qCaption{grid-column:1/-1;border-top:1px solid #415950;padding-top:13px;margin-top:23px;color:#c2d4c9;justify-content:space-between;font:12px/1.4 var(--ui);overflow-wrap:anywhere}
+.qStats{display:grid;grid-template-columns:repeat(4,1fr);margin:24px 0}
+.qStats>div{padding-left:11%;border-left:1px solid #cdd1c6}
+.qStats>div:first-child{padding:0;border:0}
+.qStats>div>span{color:#546257;font-size:13px}
+.qStats strong{display:block;font:normal clamp(24px,2.5vw,34px)/1.1 var(--ui);letter-spacing:-.035em;margin-top:4px}
+.qStats strong span{color:#89968c;font-size:.74em;vertical-align:10%}
+.qStats em{font-style:normal;color:var(--pine)}
+#optimize .bad{color:var(--rust)}
+.qPair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.qPair section{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:var(--edge);padding:17px 20px 12px;min-width:0}
+.qTitle{justify-content:space-between;min-height:32px}
+.qTitle h2{font-size:19px}
+.qPair p,#qMethod p,#useData p{color:#59665b;font-size:13px;line-height:1.45}
+.qPair p{margin:6px 0 12px}
+#qRules{max-height:344px;overflow:auto}
+#qRules>div,#qList>a{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto 57px;gap:15px;border-top:1px solid #e2e4da;font-size:14px;min-height:49px;padding:6px 0;overflow-wrap:anywhere}
+#qRules button{height:27px;font-size:12px;justify-content:center}
+#qRules button[aria-pressed=true]{color:white;background:var(--pine)}
+#qRules b,#qList b{font:13px var(--ui);color:#69756b;white-space:nowrap}
+#qRules .changed b{background:#e4f1e6;border-radius:4px;color:#18553e;padding:4px 6px;font-weight:bold}
+#qList>a{grid-template-columns:minmax(0,1fr) auto auto;text-decoration:none;color:var(--ink);gap:10px;min-height:50px}
+#qList small{display:block;color:var(--soft);font:11px var(--ui);margin-top:3px}
+#qList b{color:var(--pine);font-weight:600}
+#qList>a:hover{background:#edf3eb}
+.qEnd{margin-top:8px;justify-content:space-between}
+.qPair .qNote{margin:12px 0 4px;font-size:12px}
+.qEmpty{border-top:1px solid var(--line);padding:20px 0}
+#qMethod{margin-top:16px}
+#qMethod summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--pine)}
+#useData{max-width:595px}
+#useData pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 var(--ui);background:#edf1e9;padding:14px}
+#useData .actions{flex-wrap:wrap}
+@media(min-width:901px) and (max-width:1190px){.local{display:none}.sections{margin-right:auto;gap:15px}.brand{margin-right:3px}}
+@media(max-width:960px){
+ #qHero{padding:21px 22px 14px;grid-template-columns:37% 1fr}#qGain{font-size:13px}
+ #queueControls{column-gap:14px}#qBars>div{grid-template-columns:75px 1fr 54px}
+ .qPair{grid-template-columns:1fr}#qCaption{font-size:11px}
+}
+@media(max-width:760px){
+ #optimize .mast{flex-direction:column;align-items:start;gap:12px;margin:16px 0 12px}
+ #qHero{grid-template-columns:1fr;padding:19px 18px 12px}
+ .qLead{display:grid;grid-template-columns:1fr auto;align-items:center}
+ #qRate{font-size:54px;grid-area:1/2/3/3;margin:0}
+ .qPlot{border:0;border-top:1px solid #486057;margin-top:14px;padding:12px 0 0}
+ #qBars{gap:12px;margin-top:12px}#qBars b{font-size:20px}
+ #qCaption{display:block;margin-top:12px;padding-top:10px}#qCaption span{display:block}
+ .qStats{grid-template-columns:1fr 1fr;row-gap:16px;margin:18px 0}
+ .qStats>div:nth-child(odd){padding:0;border:0}
+ #queueControls select{min-width:50px}
+}
+@media(max-width:520px){
+ #optimize .mast h1{font-size:36px}
+ #queueControls{padding:10px 0;column-gap:12px}#queueControls label,.qslots{font-size:12px;gap:5px}
+ #optSlots button{width:26px;padding:0}#optimize .repo select{width:min(215px,70vw)}
+ #qGain{max-width:165px;font-size:12px}#qRate{font-size:46px}
+ .qPair section{padding:12px}.qPair .compare button{font-size:11px;padding:0 6px}
+ #qList>a,#qRules>div{font-size:13px;gap:7px}#qList small{font-size:10px}
+ #qList b,#qRules b{font-size:12px}.qTitle h2{font-size:17px}
+ #qBars>div{font-size:13px;gap:7px;grid-template-columns:66px 1fr 45px}
+ .qStats>div>span{font-size:12px}.qStats strong{font-size:23px}
+}
+@media(max-width:380px){
+ .sections{gap:1px}.sections button{font-size:10.5px}
+ #qHero{padding:14px 12px 10px}.qTitle{flex-wrap:wrap}
+ #qRate{font-size:40px}#qGain{max-width:140px}.qEyebrow{font-size:13px}
+}

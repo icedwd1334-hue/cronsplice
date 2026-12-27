@@ -1,0 +1,260 @@
+[
+  {
+    "repo": "cli/cli",
+    "commit": "0c8853fe5d5b5ec65e967daaf026b1f8ea130771",
+    "files": 15,
+    "rules": [
+      {
+        "file": "agentics-maintenance.yml",
+        "line": 42,
+        "cron": "37 0 * * *",
+        "locked": "generated file",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "bump-go.yml",
+        "line": 4,
+        "cron": "0 3 * * *",
+        "locked": "",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "codeql.yml",
+        "line": 11,
+        "cron": "0 0 * * 0",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      },
+      {
+        "file": "dependabot-triage-schedule.yml",
+        "line": 6,
+        "cron": "9,39 * * * *",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      },
+      {
+        "file": "govulncheck.yml",
+        "line": 4,
+        "cron": "0 0 * * *",
+        "locked": "",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "triage-pull-requests.yml",
+        "line": 6,
+        "cron": "0 4 * * *",
+        "locked": "",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "triage-scheduled-tasks.yml",
+        "line": 7,
+        "cron": "5 * * * *",
+        "locked": "event.schedule reference",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "triage-scheduled-tasks.yml",
+        "line": 8,
+        "cron": "0 3 * * *",
+        "locked": "event.schedule reference",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "triage-scheduled-tasks.yml",
+        "line": 9,
+        "cron": "0 14 1 * *",
+        "locked": "event.schedule reference",
+        "comment": true,
+        "payload": false
+      }
+    ]
+  },
+  {
+    "repo": "pypa/pip",
+    "commit": "031a26a7839ac24c63f0197bd01473f8b98ab400",
+    "files": 6,
+    "rules": [
+      {
+        "file": "ci.yml",
+        "line": 12,
+        "cron": "0 0 * * MON",
+        "locked": "",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "lock-threads.yml",
+        "line": 5,
+        "cron": "0 7 * * *",
+        "locked": "",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "update-build-project-lock.yml",
+        "line": 5,
+        "cron": "0 5 * * MON",
+        "locked": "",
+        "comment": true,
+        "payload": false
+      },
+      {
+        "file": "update-rtd-redirects.yml",
+        "line": 10,
+        "cron": "0 0 * * MON",
+        "locked": "",
+        "comment": true,
+        "payload": false
+      }
+    ]
+  },
+  {
+    "repo": "fastapi/fastapi",
+    "commit": "a2041abbd9a840b67d3e0567852ac548303bbdde",
+    "files": 17,
+    "rules": [
+      {
+        "file": "bump-pre-commit-hooks.yml",
+        "line": 5,
+        "cron": "0 12 1 * *",
+        "locked": "",
+        "comment": false,
+        "payload": true
+      },
+      {
+        "file": "detect-conflicts.yml",
+        "line": 5,
+        "cron": "16 * * * *",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      },
+      {
+        "file": "guard-dependencies.yml",
+        "line": 5,
+        "cron": "27 * * * *",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      },
+      {
+        "file": "issue-manager.yml",
+        "line": 5,
+        "cron": "13 22 * * *",
+        "locked": "",
+        "comment": false,
+        "payload": true
+      },
+      {
+        "file": "sponsors.yml",
+        "line": 5,
+        "cron": "0 6 1 * *",
+        "locked": "",
+        "comment": false,
+        "payload": true
+      },
+      {
+        "file": "test.yml",
+        "line": 10,
+        "cron": "0 0 * * 1",
+        "locked": "",
+        "comment": false,
+        "payload": true
+      },
+      {
+        "file": "topic-repos.yml",
+        "line": 5,
+        "cron": "0 12 1 * *",
+        "locked": "",
+        "comment": false,
+        "payload": true
+      },
+      {
+        "file": "translate.yml",
+        "line": 5,
+        "cron": "0 5 1,15 * *",
+        "locked": "",
+        "comment": true,
+        "payload": true
+      }
+    ]
+  },
+  {
+    "repo": "curl/curl",
+    "commit": "8614f13ce32f25de58a7d523348060c6a9017d13",
+    "files": 16,
+    "rules": [
+      {
+        "file": "checkurls.yml",
+        "line": 18,
+        "cron": "10 5 * * *",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      },
+      {
+        "file": "codeql.yml",
+        "line": 28,
+        "cron": "0 0 * * 4",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      },
+      {
+        "file": "scorecard.yml",
+        "line": 14,
+        "cron": "15 14 * * 0",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      }
+    ]
+  },
+  {
+    "repo": "psf/requests",
+    "commit": "411597aec6a58dd07c89e27edfd3c092fc5a9cb8",
+    "files": 8,
+    "rules": [
+      {
+        "file": "codeql-analysis.yml",
+        "line": 15,
+        "cron": "0 23 * * 0",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      },
+      {
+        "file": "lock-issues.yml",
+        "line": 5,
+        "cron": "0 0 * * *",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      }
+    ]
+  },
+  {
+    "repo": "astral-sh/uv",
+    "commit": "26bb5c78b06c26b55bf29f766eeb5ab703ad0f1d",
+    "files": 59,
+    "rules": [
+      {
+        "file": "sync-python-releases.yml",
+        "line": 8,
+        "cron": "0 0 * * *",
+        "locked": "",
+        "comment": false,
+        "payload": false
+      }
+    ]
+  }
+]

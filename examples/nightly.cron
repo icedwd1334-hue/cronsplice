@@ -1,0 +1,19 @@
+# Shared runner pool · all times UTC
+SHELL=/bin/sh
+
+# @job name=warehouse-sync duration=8 weight=2
+0 * * * * /srv/warehouse/sync
+# @job name=event-rollup duration=5
+*/15 * * * * /srv/events/rollup
+# @job name=search-index duration=7 flex=24 weight=2
+0 * * * * /srv/search/reindex
+# @job name=invoice-export duration=5 flex=20
+0 * * * * /srv/billing/export
+# @job name=cache-warm duration=4 flex=22 weight=2
+0 * * * * /srv/cache/warm
+# @job name=metrics-push duration=3
+10,25,40,55 * * * * /srv/metrics/push
+# @job name=log-archive duration=9 weight=2
+32 * * * * /srv/logs/archive
+# @job name=queue-sweep duration=5
+22,48 * * * * /srv/queue/sweep

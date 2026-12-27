@@ -1,0 +1,33 @@
+name: CronSplice workflow audit
+description: Check scheduled start limits in GitHub Actions YAML without running any workflow code
+inputs:
+  directory:
+    description: Workflow directory in the checked-out repository
+    default: .github/workflows
+  baseline:
+    description: Optional workflow directory from a base checkout for regression-only checks
+    default: ''
+  limit:
+    description: Maximum scheduled starts per minute
+    default: '1'
+  days:
+    description: Whole UTC days, from 1 to 31
+    default: '30'
+  date:
+    description: Start date YYYY-MM-DD, or leave empty for today UTC
+    default: ''
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        DIR: ${{ inputs.directory }}
+        BASE_DIR: ${{ inputs.baseline }}
+        START_DAY: ${{ inputs.date }}
+        START_LIMIT: ${{ inputs.limit }}
+        DAY_COUNT: ${{ inputs.days }}
+      run: |
+        args=(workflows "$DIR" --check --summary --days "$DAY_COUNT" --limit "$START_LIMIT")
+        if [[ -n "$BASE_DIR" ]]; then args+=(--baseline "$BASE_DIR"); fi
+        if [[ -n "$START_DAY" ]]; then args+=(--date "$START_DAY"); fi
+        node "$GITHUB_ACTION_PATH/bin/cronsplice.js" "${args[@]}"

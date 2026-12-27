@@ -1,0 +1,50 @@
+name: Schedule review
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/**'
+permissions:
+  contents: read
+jobs:
+  calendar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: base
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          path: proposed
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Check the merged schedule against the base
+        shell: bash
+        run: |
+          for dir in proposed/.github proposed/.github/workflows; do
+            if [[ -L "$dir" ]]; then echo 'Expected a regular workflow directory'; exit 2; fi
+          done
+          if [[ ! -f base/bin/cronsplice.js ]]; then
+            echo 'Initial import. No base tool available.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ ! -d proposed/.github/workflows ]]; then
+            echo 'No remaining workflows.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          node base/bin/cronsplice.js workflows proposed/.github/workflows \
+            --baseline base/.github/workflows --check --summary --html > schedule-review.html
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('schedule-review.html') != ''
+        with:
+          name: schedule-review
+          path: schedule-review.html
+          retention-days: 14

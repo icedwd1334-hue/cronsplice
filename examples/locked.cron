@@ -1,0 +1,5 @@
+# Locked runs overlap at the UTC boundary
+# @job name=snapshot duration=15 weight=2
+55 23 * * * /srv/snapshot
+# @job name=replica duration=8 weight=2
+0 0 * * * /srv/replica

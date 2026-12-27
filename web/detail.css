@@ -1,0 +1,107 @@
+/* Type scale shared by the offline workspaces. */
+:root{font-family:var(--ui)}
+body{font-weight:400;letter-spacing:normal}
+h1,#optimize .mast h1{font:400 clamp(36px,4.4vw,56px)/1.05 var(--display);letter-spacing:-.05em}
+h2,.qTitle h2{letter-spacing:-.02em;font-weight:600}
+button,select,input,textarea,option{letter-spacing:normal}
+button{font-weight:600}
+.brand{font-family:var(--display);font-size:26px;font-weight:400;letter-spacing:-.05em;line-height:1.1}
+.brand svg{width:29px;margin-right:3px}
+@media(max-width:1090px){.brand{font-size:23px}.brand svg{width:26px}}
+@media(max-width:550px){.brand{font-size:20px}.brand svg{width:23px;margin-right:0}}
+.kicker{font-weight:650;letter-spacing:.095em;font-size:12px}
+#optimize .mast{margin:26px 0 18px}
+#optimize .repo select{width:242px}
+#optimize .repo label,.local{font-size:13px}
+#qMetric{display:flex;gap:5px;background:#122a23;padding:3px;border-radius:8px}
+#qMetric button{font-size:13px;line-height:1.25;height:30px;background:transparent;border:none;box-shadow:none;color:#d0dfd7;font-weight:540;padding:0 12px}
+#qMetric button[aria-pressed=true]{background:#425e52;color:#fff}
+#qMetric button:focus-visible{outline-color:#f9dec0}
+#qHero{padding:24px 30px 15px;grid-template-columns:36% 1fr}
+.qLead{align-self:center}
+#qLabel{font-size:15px;font-weight:520;letter-spacing:-.012em}
+#qRate{font-size:clamp(60px,7.2vw,94px);letter-spacing:-.036em;line-height:1.04;margin:3px 0 5px;font-variant-numeric:lining-nums proportional-nums;overflow-wrap:anywhere}
+#qGain{font-size:15px;font-weight:470;line-height:1.4}
+.qPlot{padding-left:7%}
+#qBars{gap:16px}
+#qBars b{font-size:23px;letter-spacing:-.015em}
+#qBars>div{font-size:14px;font-weight:490}
+#qCaption{font-size:13px;font-weight:450;letter-spacing:-.005em}
+.qEyebrow span{font-size:13px}
+.qStats>div>span,.qPair p{font-size:13px;font-weight:470}
+.qStats strong{font-size:clamp(23px,2.5vw,34px);letter-spacing:-.025em;margin-top:4px}
+.qStats strong span{font-weight:470;vertical-align:6%}
+.qStats>div{padding-left:9%}
+#qRules b,#qList b{font-weight:540;letter-spacing:-.015em}
+#qList small{font-size:12px;color:#5a6a60;letter-spacing:.005em;line-height:1.4}
+#qRules>div,#qList>a{font-weight:480;min-height:52px}
+#qRules .changed b{font-weight:605}
+#qList>a:hover{background:#ecf3ec}
+#qList>a:hover b{color:#143a2c}
+#qList>a:hover .bad{color:var(--rust)}
+#qRules>div:has(button[aria-pressed=true]){background:#f2f4ed}
+#totals strong,.metrics strong,.metrics b{font-size:clamp(29px,3vw,39px);letter-spacing:-.03em}
+#totals.sample .sampleMessage b{font:400 clamp(20px,2vw,27px)/1.18 var(--display)}
+#totals.sample small,#totals.sample>div>span{font-size:12.5px}
+#qMethod p{max-width:84ch;line-height:1.6}
+#useData pre,code,textarea{font-variant-numeric:tabular-nums;line-height:1.6}
+#save:has(#rawReview:not([hidden])){width:min(660px,94vw)}
+#save .actions{flex-wrap:wrap}
+#reviewCard{overflow-wrap:anywhere}
+.reviewSource{font-size:14px;margin-bottom:16px;color:var(--pine);font-weight:600}
+.reviewGrid{background:#1b322b;color:white;border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:19px 20px;margin-bottom:12px}
+.reviewGrid span{font-size:13px;color:#d7e5dc}
+.reviewGrid strong{display:block;font-size:clamp(20px,2.35vw,28px);letter-spacing:-.02em;margin-top:6px}
+#qRate,#qBars b,.qStats strong,.reviewGrid strong,#totals strong,.metrics strong,.metrics b{
+  font-family:var(--figures);font-weight:var(--figure-weight)
+}
+#qCaption,#qList small,.qPair p,.qStats>div>span,.qEyebrow span,#qRules b,#qList b,.qNote,.mapLegend,footer{
+  font-family:var(--ui);letter-spacing:normal
+}
+#qList small,.qPair p,#qCaption,.qStats>div>span,.qEyebrow span{font-weight:400}
+#qRules b,#qList b{font-weight:600}
+.reviewLine{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+.reviewLine b{color:var(--pine);white-space:nowrap}
+#reviewCard p{font-weight:560;font-size:14px;color:var(--pine)}
+#reviewCard small{font-size:13px;color:#5b685e;line-height:1.5}
+#reviewCard p.bad{color:var(--rust)}
+@media(max-width:990px){#qCaption{font-size:12px}#qGain{font-size:13px}#qHero{padding:20px}#qBars b{font-size:17px}}
+@media(max-width:760px){
+  #qHero{grid-template-columns:1fr;padding:18px}
+  #qRate{font-size:48px;margin:0}
+  .qPlot{padding:12px 0 0}
+  #qCaption span{line-height:1.5}
+  #qCaption span+span{margin-top:3px}
+  .qStats strong,#totals strong{font-size:23px}
+  #qBars{gap:11px;margin-top:14px}
+  .sections button{letter-spacing:-.02em}
+}
+@media(max-width:520px){
+  #qHero{padding:14px}
+  #qMetric button{font-size:12px;height:29px;padding:0 7px}
+  #qGain{font-size:12px;max-width:165px}
+  #qLabel{font-size:12px;max-width:182px}
+  #qRate{font-size:clamp(32px,10vw,46px)}
+  #qBars>div{font-size:12px}
+  #qCaption,#qList small,.qEyebrow span{font-size:11px}
+  #optimize .mast{margin:16px 0 12px}
+  #optimize .repo select{width:min(232px,70vw);font-size:13px}
+  .qTitle h2{font-size:16px}
+  .qTitle{flex-wrap:wrap;gap:5px}
+  .qStats>div>span{font-size:12px}
+  .qStats strong{font-size:20px}
+  #qList b{font-size:12px}
+  .reviewGrid{grid-template-columns:1fr;gap:12px}
+  .sections button{font-size:11px}
+  #save .actions button{padding:0 8px;font-size:12px}
+}
+@media(max-width:380px){
+  .sections button{font-size:10.5px;letter-spacing:-.025em}
+  #qHero{padding:12px}
+  .qStats strong{font-size:18px}
+  #qGain{max-width:150px}
+  #qMetric button{padding:0 5px;font-size:11px}
+  #qMetric{gap:1px}
+  nav .brand{font-size:17px;gap:3px}
+  nav .brand svg{width:25px}
+}
